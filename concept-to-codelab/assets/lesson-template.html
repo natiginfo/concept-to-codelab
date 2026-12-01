@@ -861,6 +861,18 @@ flowchart LR
     var predict = quiz.classList.contains("predict");
     var tries = predict ? 1 : Number(quiz.getAttribute("data-tries") || 2);
     var used = 0, firstRight = null, hintsAtFirst = 0;
+    // Authoring guard: data-answer must name one radio, and only that radio's feedback may say "Right".
+    if (kind === "choice") {
+      var ans = quiz.getAttribute("data-answer");
+      var radios = Array.prototype.slice.call(quiz.querySelectorAll(".choices input"));
+      var bad = !radios.some(function (r) { return r.value === ans; }) || radios.some(function (r) {
+        return r.value !== ans && /^\s*right\b/i.test(r.getAttribute("data-fb") || "");
+      });
+      if (bad) {
+        console.error("Quiz " + (qi + 1) + ": data-answer=\"" + ans + "\" does not match the choice whose feedback says Right.", quiz);
+        fb.className = "fb warn"; fb.textContent = "Lesson error: this question's answer key does not match its feedback.";
+      }
+    }
     // Review targets are lesson-local step IDs, optionally specific to a distractor.
     function addReviewLinks(choice) {
       var refs = (choice && choice.getAttribute("data-review")) || quiz.getAttribute("data-review");
