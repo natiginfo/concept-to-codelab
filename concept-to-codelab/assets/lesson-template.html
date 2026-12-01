@@ -560,7 +560,7 @@ flowchart LR
     <section class="lesson-completion" id="lesson-completion" aria-labelledby="completion-title" hidden>
       <h2 id="completion-title" tabindex="-1">Lesson finished</h2>
       <p>Come back to the review questions tomorrow and next week to check what you remember.</p>
-      <div class="actions"><a id="completion-review" href="#step-1">Review later</a><a id="completion-practice" href="#step-1" hidden>Revisit practice</a></div>
+      <div class="actions"><a id="completion-review" href="#step-1">Review later</a><a id="completion-practice" href="#step-1" hidden>Revisit practice</a><a id="completion-restart" href="#step-1">Start over</a></div>
     </section>
     <nav class="pager" aria-label="Step navigation">
       <button class="btn ghost" id="back">Back</button>
@@ -583,6 +583,14 @@ flowchart LR
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) state = Object.assign(state, saved); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   var completion = document.getElementById("lesson-completion");
+  // Start over clears saved progress and reloads, which also resets every answered quiz.
+  document.getElementById("completion-restart").addEventListener("click", function (e) {
+    e.preventDefault();
+    state = { step: 1, readAll: false, done: [], finished: false };
+    save();
+    history.replaceState(null, "", "#step-1");
+    location.reload();
+  });
   document.getElementById("completion-review").href = "#" + steps[steps.length - 1].id;
   var practice = document.querySelector(".quiz.practice");
   if (practice) {
