@@ -23,6 +23,7 @@ The visual template uses a 640px reading column, 16px body text, 23–24px headi
 - Each step is `<section class="step" id="step-N" data-min="M">`, with a matching `<a href="#step-N" data-step="N">` link.
 - Each radio group needs a `name` that is unique in the page.
 - `data-answer` on the `.quiz` element holds the correct radio `value`, or the number for `data-kind="num"`.
+- Only the radio named by `data-answer` may have `data-fb` that starts with "Right". Wrong choices explain the mistake. The template flags a mismatch on load.
 - `data-fb` on each radio is the feedback for that choice. Name the misconception behind each wrong choice.
 - `data-review="#step-N"` on each quiz points to the step that teaches its reasoning. Wrong-answer feedback includes a named review link, both while a retry remains and after the last attempt. Multiple targets are space-separated, such as `data-review="#step-2 #step-3"`. Put `data-review` on an individual radio to override the target for that distractor. Without a target, the script links to the quiz's own step for compatibility; explicitly map practice and recall items to their teaching steps.
 - Following a review link preserves the exercise's answers, hints and remaining tries, and exposes a worked explanation hidden behind the target step's prediction if needed. This does not mark the prediction answered.
