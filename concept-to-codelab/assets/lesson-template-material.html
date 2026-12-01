@@ -339,7 +339,10 @@ details > summary { min-height: 44px; padding-block: 10px; font-weight: 600; }
 .steps a { border-radius: 0 24px 24px 0; color: var(--fg); }
 .steps .num { display: inline-grid; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--muted); color: var(--side); font-size: 12px; font-weight: 500; }
 .steps a[aria-current="step"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
-.steps a[aria-current="step"] .num, .steps a.done .num { background: var(--accent); color: var(--on-accent); }
+.steps a[aria-current="step"] .num { background: var(--accent); color: var(--on-accent); }
+.steps a.done:not([aria-current]) .num { background: color-mix(in srgb, var(--accent) 28%, var(--side)); color: var(--accent); font-weight: 700; }
+.steps a.done .num::before { content: none; }
+.steps a.done .num span { display: inline; }
 .content { padding-top: 32px; }
 .step { max-width: 800px; background: var(--paper); border-radius: 8px; box-shadow: var(--card-shadow); padding: 32px 40px; }
 .reading-all .step { margin-bottom: 24px; }
@@ -658,7 +661,7 @@ flowchart LR
     links.forEach(function (a) {
       var k = Number(a.getAttribute("data-step"));
       if (k === n) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
-      a.classList.remove("done");
+      a.classList.toggle("done", state.done.indexOf(k) !== -1);
     });
     document.getElementById("progress-label").textContent = n + " of " + steps.length;
     document.getElementById("progress").style.width = (100 * n / steps.length) + "%";
@@ -677,6 +680,7 @@ flowchart LR
 
   function go(n, scroll) {
     n = Math.max(1, Math.min(steps.length, n));
+    if (n > state.step && state.done.indexOf(state.step) === -1) state.done.push(state.step);
     state.step = n; save(); render();
     if (location.hash !== "#step-" + n) history.replaceState(null, "", "#step-" + n);
     if (state.readAll) document.getElementById("step-" + n).scrollIntoView();
@@ -706,6 +710,7 @@ flowchart LR
   document.getElementById("back").addEventListener("click", function () { go(state.step - 1); });
   document.getElementById("next").addEventListener("click", function () {
     if (state.readAll || state.step === steps.length) {
+      steps.forEach(function (s, i) { if (state.done.indexOf(i + 1) === -1) state.done.push(i + 1); });
       state.finished = true; state.step = steps.length;
       save(); render();
       history.replaceState(null, "", "#" + steps[steps.length - 1].id);
