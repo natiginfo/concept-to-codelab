@@ -192,6 +192,20 @@ flowchart LR
 </figure>
 ```
 
+## Keyboard shortcuts
+
+Write each shortcut as one `<kbd>` with its macOS symbols and no spaces. The page splits it into one keycap per key, so every shortcut looks the same.
+
+```html
+<kbd>⇧⌘D</kbd>   <!-- three caps: ⇧ ⌘ D -->
+<kbd>C-b c</kbd> <!-- tmux-style prefix: ⌃ B then c -->
+```
+
+- Leading `⌘ ⇧ ⌥ ⌃` each become a cap; the rest of the text is the last cap.
+- `C-x y` becomes ⌃ X, then y. `C-x` alone becomes ⌃ X.
+- Use `<code>` for commands, such as `<code>swap-window</code>`, not `<kbd>`.
+- A choice label that holds `<kbd>` or `<code>` keeps its inline spacing.
+
 ## Review later
 
 ```html

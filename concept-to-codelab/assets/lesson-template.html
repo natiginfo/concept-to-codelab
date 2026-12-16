@@ -306,6 +306,12 @@ details > summary { min-height: 44px; padding-block: 10px; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 
+
+/* Keycaps: the script below splits each <kbd> into one cap per key. */
+kbd, .kbd { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; vertical-align: baseline; font: inherit; background: none; padding: 0; }
+.kc { display: inline-grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 .45em; font: 600 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; color: var(--fg); background: linear-gradient(var(--paper), var(--code)); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; box-shadow: 0 1px 0 rgb(0 0 0/.06); }
+.kc.mod { font-size: 14px; }
+.kthen { font-size: 12px; color: var(--muted); margin: 0 2px; }
 </style>
 
 </head>
@@ -1088,6 +1094,43 @@ flowchart LR
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
 })();
+</script>
+<script>
+{
+  const MODS = "⌘⇧⌥⌃";
+  const NAME = { "⌘": "Command", "⇧": "Shift", "⌥": "Option", "⌃": "Control", "⇥": "Tab", "↩": "Return", "←": "Left arrow", "→": "Right arrow", "↑": "Up arrow", "↓": "Down arrow" };
+  const cap = (t) => {
+    const e = document.createElement("span");
+    e.className = "kc" + (MODS.includes(t) ? " mod" : "");
+    e.textContent = t;
+    if (NAME[t]) e.title = NAME[t];
+    return e;
+  };
+  for (const l of document.querySelectorAll(".choices label")) {
+    if (!l.querySelector("kbd, code")) continue;
+    const w = document.createElement("span");
+    for (const n of [...l.childNodes]) if (n.nodeName !== "INPUT") w.append(n);
+    l.append(w);
+  }
+  for (const k of document.querySelectorAll("kbd")) {
+    if (k.children.length) continue;
+    const text = k.textContent.trim();
+    k.textContent = "";
+    k.setAttribute("aria-label", text);
+    const tmux = text.match(/^C-(\S)(?:\s+(.+))?$/);
+    if (tmux) {
+      k.append(cap("⌃"), cap(tmux[1].toUpperCase()));
+      if (tmux[2]) {
+        const t = document.createElement("span"); t.className = "kthen"; t.textContent = "then"; k.append(t);
+        k.append(cap(tmux[2]));
+      }
+      continue;
+    }
+    let rest = text;
+    while (rest && MODS.includes(rest[0])) { k.append(cap(rest[0])); rest = rest.slice(1); }
+    if (rest) k.append(cap(rest));
+  }
+}
 </script>
 </body>
 </html>
