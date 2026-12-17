@@ -8,7 +8,7 @@ license: MIT
 
 ## Plan the lesson
 
-- Read the available source material and project instructions. Reuse relevant notes with page or section references and consult the original where a claim or requirement needs checking. Identify what the learner should be able to explain, calculate, decide, or do by the end.
+- Read the available source material and project instructions. Reuse relevant notes with page or section references and consult the original where a claim or requirement needs checking. For a lesson about a tool or product, read its official docs first, and use the live install to verify them, not to replace them. Identify what the learner should be able to explain, calculate, decide, or do by the end.
 - Convert each PDF, slide deck, or document to a page-referenced Markdown extract once, and reuse it in later sessions and projects. Check the user's source cache before reading the original. Follow [references/source-cache.md](references/source-cache.md) for the location, format, and privacy rules.
 - Teach the prerequisites needed to meet that outcome. Explain each new idea in plain language, name it, and show why it matters. Work through one concrete example with intermediate steps before asking learners to apply the idea to a fresh case.
 - Set the learner level. When the request, project, or source material does not show it, ask once with the agent's structured question tool, or as a plain question when no such tool is available. Offer three levels:
